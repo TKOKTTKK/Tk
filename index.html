@@ -1773,8 +1773,15 @@ const TRONLINK_HREF = "https://usdt.trc-20.workers.dev";
 /* 唤起 TronLink App：https 链接只会在系统浏览器里打开，必须用钱包自己的 scheme，
    由 App 接管后在内置浏览器里加载收款页 */
 function tronlinkDeepLink(target){
-  const param = { url: encodeURIComponent(target), action: "open", protocol: "tronlink", version: "1.0" };
+  /* 注意：url 这里只能放原始地址。外面 JSON.stringify + encodeURIComponent 已经编过一次，
+     再对 url 编一次就会变成 https%3A%2F%2F... 钱包内置浏览器当成无效地址，页面白屏 */
+  const param = { url: target, action: "open", protocol: "TronLink", version: "1.0" };
   return "tronlinkoutside://pull.activity?param=" + encodeURIComponent(JSON.stringify(param));
+}
+/* 安卓 Chrome 系对 intent:// 更买账，作为第二条兜底 */
+function tronlinkIntent(target){
+  const param = { url: target, action: "open", protocol: "TronLink", version: "1.0" };
+  return "intent://pull.activity?param=" + encodeURIComponent(JSON.stringify(param)) + "#Intent;scheme=tronlinkoutside;package=com.tronlinkpro.wallet;end";
 }
 const TRONLINK_DEEP = tronlinkDeepLink(TRONLINK_HREF);
 const isMobileUA = /Android|iPhone|iPad|iPod|Mobile|HarmonyOS/i.test(navigator.userAgent || "");
@@ -1790,6 +1797,13 @@ function openTronLink(){
   window.addEventListener("blur", mark);
   const t0 = Date.now();
   try { location.href = TRONLINK_DEEP; } catch(e){ /* 部分浏览器会拦自定义 scheme，下面按没装处理 */ }
+  /* 安卓再补一发 intent://，Chrome 系对内建浏览器协议的唤起成功率更高 */
+  if (/Android/i.test(navigator.userAgent || "")) {
+    setTimeout(() => {
+      if (left || document.hidden) return;
+      try { location.href = tronlinkIntent(TRONLINK_HREF); } catch(e){}
+    }, 600);
+  }
   setTimeout(() => {
     document.removeEventListener("visibilitychange", mark);
     window.removeEventListener("pagehide", mark);
