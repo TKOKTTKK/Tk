@@ -1807,17 +1807,9 @@ document.addEventListener("click", (e) => {
   openTronLink();
 });
 /* TronLink 钱包图标：蓝色圆角方块 + 白色 T 字标，纯 SVG，不依赖外部资源 */
-const tronlinkIcon = `<svg viewBox="0 0 96 96" role="img" aria-label="TronLink 钱包图标">
-  <defs>
-    <linearGradient id="tlGrad" x1="10" y1="2" x2="86" y2="94" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#6AA0FF"/>
-      <stop offset=".5" stop-color="#2563EB"/>
-      <stop offset="1" stop-color="#0A33B4"/>
-    </linearGradient>
-  </defs>
-  <rect width="96" height="96" rx="23" fill="url(#tlGrad)"/>
-  <path d="M0 48h96v25a23 23 0 0 1-23 23H23A23 23 0 0 1 0 73z" fill="#05206E" opacity=".16"/>
-  <path d="M28.5 28.5h39a3.25 3.25 0 0 1 0 6.5H52.4v31.6a3.4 3.4 0 0 1-6.8 0V35H28.5a3.25 3.25 0 0 1 0-6.5z" fill="#fff"/>
+const tronlinkIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="28" height="28" aria-label="TronLink">
+  <rect width="800" height="800" rx="163" fill="#1828FA"/>
+  <path d="M130 166 L370 790 L457 790 L277 334 L599 588 L571 790 L653 784 L676 607 L783 582 L783 358 L635 518 L324 271 L783 333 L783 257 Z" fill="#fff"/>
 </svg>`;
 const arrowIcon = `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg>`;
 function stepPay(){
