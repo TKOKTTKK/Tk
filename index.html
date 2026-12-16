@@ -109,6 +109,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .c-stock.out{color:var(--ink-3)}
 .c-price{font-family:var(--font-mono);font-weight:600;font-size:16px;color:var(--price)}
 .c-price span{font-size:11px;color:var(--ink-3);font-weight:400;margin-left:3px}
+.tag-off{font-style:normal;background:var(--price);color:#fff;border-radius:5px;padding:1px 7px;font-size:11px;font-weight:700;line-height:1.7;flex:none;letter-spacing:.02em;margin-left:2px}
+.qbtn .tag-off{background:rgba(255,255,255,.22);color:#fff;margin-left:6px}
 .btn{background:var(--accent);color:var(--accent-ink);border:0;border-radius:var(--r);padding:9px 18px;font-weight:600}
 .btn:hover{filter:brightness(1.07)}
 .btn:disabled{background:var(--line);color:var(--ink-3);cursor:not-allowed;filter:none}
@@ -116,6 +118,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .prow .btn{padding:6px 14px;font-size:14px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;gap:5px}
 .prow .btn .ic{width:18px;height:18px}
 .empty{padding:48px 0;text-align:center;color:var(--ink-3)}
+.prow a.btn{text-decoration:none}
 @media (max-width:640px){
   .prow.head{display:none}
   .prow{grid-template-columns:1fr 1fr auto;grid-template-areas:"name name name" "stock price btn";gap:8px 12px;padding:14px 16px}
@@ -185,6 +188,43 @@ dialog::backdrop{background:rgba(8,12,12,.55)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (prefers-reduced-motion:reduce){.toast{transition:none}}
 @media (max-width:520px){.dlg{padding:20px}}
+
+/* ================= 抖币充值（原 doubi.html，已内联进本文件） ================= */
+.db-hero{display:flex;align-items:center;gap:12px}
+.db-hero .db-logo{width:44px;height:44px;border-radius:12px;overflow:hidden;line-height:0;flex:none;box-shadow:0 6px 16px rgba(255,64,64,.28)}
+.db-hero .db-logo svg{width:100%;height:100%;display:block}
+.db-hero b{font-size:16px;display:block;line-height:1.35}
+.db-hero small{color:var(--ink-3);font-size:12.5px}
+.db-tip{background:var(--accent-soft);color:var(--accent);border-radius:var(--r);padding:11px 14px;font-size:13px;line-height:1.65}
+/* 6.6 折价格条 */
+.db-off{border:1px solid #ffd9d4;background:linear-gradient(180deg,#fff5f3,#ffffff);border-radius:var(--r);padding:12px 14px;display:grid;gap:7px}
+.db-off-top{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+.db-off-badge{background:var(--price);color:#fff;border-radius:6px;padding:3px 9px;font-size:13px;font-weight:700;letter-spacing:.02em;flex:none}
+.db-off-now{font-size:14px;font-weight:600}
+.db-off-now b{color:var(--price);font-family:var(--font-mono)}
+.db-off-old{color:var(--ink-3);font-size:13px;text-decoration:line-through;text-decoration-color:var(--ink-3)}
+.db-off-note{font-size:12.5px;color:var(--ink-3);line-height:1.6}
+.db-off-note b{color:var(--ink-2);font-weight:600}
+.total .row s,.total .row .old{color:var(--ink-3);text-decoration:line-through;font-family:var(--font-mono);margin-right:6px}
+.total .row .save{color:var(--price);font-weight:700}
+.db-presets button s{color:var(--ink-3);text-decoration:line-through;margin-left:4px;font-size:12px}
+@media (prefers-color-scheme: dark){
+  .db-off{border-color:#4a2622;background:linear-gradient(180deg,#241413,#151a1a)}
+}
+.db-form{display:grid;gap:18px}
+.db-presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.db-presets button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 14px;font-size:13.5px;color:var(--ink-2)}
+.db-presets button:hover{border-color:var(--ink-3);color:var(--ink)}
+.db-presets button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.db-coins{display:flex;align-items:center;gap:8px}
+.db-coins .field{flex:1;min-width:0;font-family:var(--font-mono);font-weight:600;font-size:18px}
+.db-coins span{color:var(--ink-3);font-size:14px;flex:none}
+.db-back{border:0;background:none;color:var(--ink-3);font-size:13px;padding:0;display:inline-flex;align-items:center;gap:5px}
+.db-back:hover{color:var(--accent)}
+.db-kv{display:grid;gap:7px;font-size:14px}
+.db-kv .row span:first-child{color:var(--ink-3);flex:none}
+.db-kv .row b{overflow-wrap:anywhere;text-align:right}
+@media (max-width:520px){#dbView .pay-amt{font-size:28px}}
 </style>
 </head>
 <body>
@@ -205,7 +245,7 @@ dialog::backdrop{background:rgba(8,12,12,.55)}
     <path d="M512 1024C229.2352 1024 0 794.7648 0 512S229.2352 0 512 0s512 229.2352 512 512-229.2352 512-512 512zM320 268.8a76.8 76.8 0 0 0-76.8 76.8v96.5888a76.8 76.8 0 0 0 76.8 76.8h95.68a76.8 76.8 0 0 0 76.8-76.8V345.6a76.8 76.8 0 0 0-76.8-76.8H320z m280.448 0a76.8 76.8 0 0 0-76.8 76.8v96.5888a76.8 76.8 0 0 0 76.8 76.8h95.68a76.8 76.8 0 0 0 76.8-76.8V345.6a76.8 76.8 0 0 0-76.8-76.8H600.448zM320 550.2592a76.8 76.8 0 0 0-76.8 76.8v96.5888a76.8 76.8 0 0 0 76.8 76.8h95.68a76.8 76.8 0 0 0 76.8-76.8v-96.5888a76.8 76.8 0 0 0-76.8-76.8H320z m328.2816 0c-68.8384 0-124.6336 55.808-124.6336 124.6464v0.896c0 68.8384 55.808 124.6464 124.6336 124.6464 68.8384 0 124.6464-55.808 124.6464-124.6464v-0.896c0-68.8384-55.808-124.6464-124.6464-124.6464z" fill="#2c2c2c"/>
   </symbol>
 </svg>
-<div class="wrap">
+<div class="wrap" id="shopView">
   <header>
     <div class="brand" id="brand">账号铺</div>
     <div class="nav" id="acct"></div>
@@ -240,6 +280,155 @@ dialog::backdrop{background:rgba(8,12,12,.55)}
 
   <footer>
     <div id="supportLine"></div>
+    <div>© 2026 抖音号商. 保留所有权利</div>
+  </footer>
+</div>
+
+<!-- ================= 抖币充值（原 doubi.html 的页面，已内联到这里，单文件运行） ================= -->
+<div class="wrap" id="dbView" hidden>
+  <header>
+    <div class="brand" id="dbBrand">抖音账号铺</div>
+    <div class="nav">
+      <button class="ghost" type="button" data-act="dbBack">‹ 返回店铺</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 第一步：填写充值信息 -->
+    <section class="panel" id="dbFormPanel">
+      <div class="panel-head">
+        <span class="ti">抖币充值</span>
+        <span class="pill" id="dbRatePill">6.6折 · 1 USDT = 100 抖币</span>
+      </div>
+      <div class="panel-body db-form">
+        <div class="db-hero">
+          <span class="db-logo"><svg viewBox="0 0 1024 1024" aria-hidden="true"><use href="#platIcon"/></svg></span>
+          <div>
+            <b>抖币充值 · 到账秒充</b>
+            <small>填抖音号 + 数量，创建订单后跳转钱包付款</small>
+          </div>
+        </div>
+
+        <div class="db-tip">
+          付款后按订单里的抖音号充值，一般 5~30 分钟到账。抖音号务必核对准确，填错号码无法退款。
+        </div>
+
+        <!-- 6.6 折价格说明：原价 1U = 66 抖币，折后 1U = 100 抖币 -->
+        <div class="db-off">
+          <div class="db-off-top">
+            <span class="db-off-badge" id="dbOffBadge">6.6 折</span>
+            <span class="db-off-now">1 USDT = <b id="dbOffNow">100</b> 抖币</span>
+            <span class="db-off-old">原价 1 USDT = 66 抖币</span>
+          </div>
+          <div class="db-off-note" id="dbOffNote">
+            按 <b>1 USDT ≈ 6.6 元</b> 算：6.6 元本该到账 <b>66 抖币</b>，现在折后直接到账 <b>100 抖币</b>，多给 34 抖币。
+          </div>
+        </div>
+
+        <div>
+          <label class="lbl" for="dbDouid">充值抖音号（抖音号 / 绑定的手机号）</label>
+          <input class="field" id="dbDouid" style="width:100%" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例如 dy12345678 或 13800138000" inputmode="text">
+        </div>
+
+        <div>
+          <label class="lbl" for="dbCoins">充值数量（抖币，可自由填写）</label>
+          <div class="db-coins">
+            <input class="field" id="dbCoins" type="number" inputmode="numeric" min="100" max="1000000" step="10" value="1000" placeholder="最低 100 抖币">
+            <span>抖币</span>
+          </div>
+          <div class="db-presets" id="dbPresets"></div>
+        </div>
+
+        <div class="total">
+          <div class="row"><span>到账抖币</span><b class="num" id="dbSumCoins">1,000 抖币</b></div>
+          <div class="row"><span>折合单价</span><span class="num" style="color:var(--ink-3)" id="dbSumRate">100 抖币 = 1.00 USDT</span></div>
+          <div class="row"><span>按原价需付（66 抖币/U）</span><span class="num"><s id="dbSumList">15.15 USDT</s></span></div>
+          <div class="row"><span>本单立省</span><b class="save" id="dbSumSave">省 5.15 USDT · 6.6 折</b></div>
+          <div class="row" style="margin-top:6px"><span>应付合计</span><span class="num" style="color:var(--ink-3)">USDT · TRC20</span></div>
+          <div class="big num" id="dbSumUsdt">10.00 <span style="font-size:14px;font-weight:400">USDT</span></div>
+        </div>
+
+        <div>
+          <label class="lbl" for="dbContact">联系方式（手机号 / 邮箱 / Telegram）</label>
+          <input class="field" id="dbContact" style="width:100%" autocomplete="off" placeholder="用于查询订单和接收充值结果">
+          <div class="err" id="dbErr"></div>
+        </div>
+
+        <button class="btn" type="button" id="dbCreateBtn">创建订单</button>
+        <div class="wallet-tip">创建订单后会跳到钱包支付页，用 TronLink 转入对应数量的 USDT 即可。</div>
+      </div>
+    </section>
+
+    <!-- 第二步：钱包支付（结构与主站一致） -->
+    <section class="panel" id="dbPayPanel" hidden>
+      <div class="panel-head">
+        <span class="ti">选择钱包支付</span>
+        <button class="db-back" type="button" id="dbBackBtn">‹ 修改充值信息</button>
+      </div>
+      <div class="panel-body" style="display:grid;gap:18px">
+        <div>
+          <div class="pay-amt"><span class="num" id="dbPayAmt">0.00 USDT</span><s class="db-off-old" id="dbPayListAmt" style="font-family:var(--font-mono);font-size:16px"></s></div>
+          <div class="pay-net">区块网络 · Tron（TRC20）</div>
+          <div class="db-off" style="margin-top:12px;padding:10px 12px">
+            <div class="db-off-top">
+              <span class="db-off-badge" id="dbPayBadge">6.6 折</span>
+              <span class="db-off-now">已享 6.6 折 · 1 USDT = <b>100</b> 抖币</span>
+            </div>
+            <div class="db-off-note" id="dbPaySaveNote">原价需付 -- USDT，本单省 -- USDT。</div>
+          </div>
+        </div>
+
+        <div class="pay-bar">
+          <span class="pill">请严格按照数额进行付款</span>
+          <span class="count">到期时间 <b class="num" id="dbCd">--:--</b></span>
+        </div>
+
+        <div class="db-kv">
+          <div class="row"><span>商户订单</span><b class="mono" id="dbPayNo">--</b></div>
+          <div class="row"><span>充值抖音号</span><b id="dbPayDouid">--</b></div>
+          <div class="row"><span>到账抖币</span><b class="num" id="dbPayCoins">--</b></div>
+          <div class="row"><span>原价（66 抖币/U）</span><span class="num" id="dbPayList">--</span></div>
+          <div class="row"><span>本单立省</span><b class="save" id="dbPaySave">--</b></div>
+        </div>
+
+        <a class="wallet-card" id="dbTronlink" href="#" data-web="https://tronlink.bar">
+          <span class="wallet-logo" id="dbTlLogo"></span>
+          <span class="wallet-meta"><b>TronLink</b><small>点击图标，唤起钱包继续付款</small></span>
+          <span class="wallet-go"><span>立即支付</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6"/></svg></span>
+        </a>
+
+        <div class="wallet-only">目前仅支持 TronLink 钱包</div>
+
+        <div class="wallet-hint" id="dbTlHint">
+          <b>点了没反应？</b>
+          <div>多半是手机上还没装这个钱包。装好后再回到本页，点一次上面的卡片就行。</div>
+          <div class="store-row">
+            <a href="https://apps.apple.com/search?term=TronLink" target="_blank" rel="noopener">App Store 下载</a>
+            <a href="https://play.google.com/store/search?q=TronLink&c=apps" target="_blank" rel="noopener">Google Play 下载</a>
+          </div>
+        </div>
+
+        <div class="box wallet-help">
+          <b>第一次用 TronLink？</b>
+          <div>iPhone 打开 App Store，安卓打开 Google Play，搜索「TronLink」下载安装。装好后回到本页，点上面的钱包卡片继续付款。</div>
+          <div class="store-row"><a href="https://www.tronlink.org/" target="_blank" rel="noopener">TronLink 官网</a></div>
+        </div>
+
+        <div class="wallet-tip">付款完成后请在「返回店铺 → 查询订单」里查看订单状态。订单号记得保存，有问题发给客服。</div>
+      </div>
+    </section>
+
+    <!-- 充值说明 -->
+    <section class="panel">
+      <div class="panel-head"><span>充值说明</span></div>
+      <div class="panel-body">
+        <ul class="notes" id="dbNotes"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div id="dbSupportLine"></div>
     <div>© 2026 抖音号商. 保留所有权利</div>
   </footer>
 </div>
@@ -1593,7 +1782,7 @@ const PRODUCTS = [
   { id: "DY-1010", type: "粉丝号", title: "万粉已实名", desc: "10000 粉 · 基础高 · 已实名", price: 40, stock: 12 },
 
   // ================= 4. 直播/电商功能号（核心硬通货 · 重点拉满库存） =================
-{ id: "DY-1088", type: "直播号", title: "抖币充值", desc: "6.6折抖币充值 · 充1U=6.6人民币到账100抖币", price: 1, stock: 9999 },
+{ id: "DY-1088", type: "直播号", title: "抖币充值", desc: "6.6折 · 原价 1U=66抖币 → 现 1U 到账 100 抖币（1U≈6.6元）", price: 1, stock: 9999 },
   { id: "DY-1011", type: "直播号", title: "新号已开播", desc: "0 粉 · 新注册 · 已实名 · 直播权限正常", price: 15, stock: 50 },
   { id: "DY-1012", type: "直播号", title: "千粉直播号", desc: "1000 粉 · 三年老号 · 已实名 · 稳定绿标", price: 25, stock: 35 },
   { id: "DY-1013", type: "橱窗号", title: "0粉电商橱窗号", desc: "0 粉 · 老号 · 已开通小黄车橱窗", price: 25, stock: 40 },
@@ -1708,10 +1897,12 @@ function renderList(){
   const head = `<div class="prow head" aria-hidden="true"><div>商品名称</div><div>库存</div><div>单价</div><div></div></div>`;
   $("#list").innerHTML = list.length ? head + list.map(p => `
     <div class="prow">
-      <div class="pname"><b>${platIcon()}<span>${p.title}</span></b><small>${p.id} · ${p.desc}</small></div>
+      <div class="pname"><b>${platIcon()}<span>${p.title}</span>${p.id === "DY-1088" ? `<i class="tag-off">6.6折</i>` : ""}</b><small>${p.id} · ${p.desc}</small></div>
       ${stockCell(p)}
       <div class="c-price num">${p.price}<span>USDT</span></div>
-      <button class="btn" type="button" data-buy="${p.id}" ${p.stock>0?"":"disabled"}>${p.stock>0 ? cartIcon()+"购买" : "售完"}</button>
+      ${p.id === "DY-1088"
+        ? `<button class="btn" type="button" data-act="doubi" aria-label="购买 抖币充值">${cartIcon()}购买</button>`
+        : `<button class="btn" type="button" data-buy="${p.id}" ${p.stock>0?"":"disabled"}>${p.stock>0 ? cartIcon()+"购买" : "售完"}</button>`}
     </div>`).join("") : `<div class="empty">没有符合条件的商品，换个分类或关键词试试。</div>`;
 }
 
@@ -1920,13 +2111,13 @@ async function searchOrders(){
   }
   if (!found){
     const key = q.toLowerCase();
-    found = store.get("orders", []).filter(o => o.no.toLowerCase() === key || o.no.toLowerCase().includes(key) || String(o.contact || "").toLowerCase() === key);
+    found = store.get("orders", []).filter(o => o.no.toLowerCase() === key || o.no.toLowerCase().includes(key) || String(o.contact || "").toLowerCase() === key || String(o.doubId || "").toLowerCase() === key);
     note = `<div style="font-size:12px;color:var(--ink-3)">当前只能查到在这个浏览器里提交的订单。在别的设备下的单，请联系客服 ${esc(CONFIG.support.telegram)}。</div>`;
   }
   box.innerHTML = (found.length ? found.map(o => `
     <div class="order">
       <div class="row"><b class="mono">${esc(o.no)}</b><span style="color:var(--accent)">${esc(o.status)}</span></div>
-      <div>${esc(o.title)} × ${esc(o.qty)}</div>
+      <div>${esc(o.title)} × ${esc(o.qty)}${o.coins ? " 抖币" : ""}${o.doubId ? ` · 抖音号 ${esc(o.doubId)}` : ""}</div>
       <div class="num" style="color:var(--ink-3)">${esc(o.amount)} USDT · ${esc(o.net)} · ${new Date(o.created).toLocaleString("zh-CN")}</div>
     </div>`).join("") : ordHint("没有找到相关订单，请检查订单号或联系方式是否填写正确。")) + note;
 }
@@ -2069,6 +2260,240 @@ $("#q").addEventListener("input", e => { state.q = e.target.value; renderCats();
   $("#brand").textContent = CONFIG.brand; document.title = CONFIG.brand + " · 抖音账号商店";
   $("#supportLine").textContent = `Telegram客服 ${CONFIG.support.telegram}   ${CONFIG.support.wechat}`;
   renderNotices(); renderCats(); renderList();
+})();
+</script>
+<script>
+/* ================= 抖币充值（原 doubi.html 的逻辑，整段包在 IIFE 里与主站隔离） ================= */
+(function(){
+  /* ---------- 配置 ---------- */
+  const DBCFG = {
+    brand: "抖音账号铺",
+    // 抖币单价：1 USDT 换多少抖币（想调价改这一个数就行）
+    coinsPerUsdt: 100,
+    // 原价：1 USDT 只换 66 抖币（6.6 元 = 66 抖币）；折后 1 USDT 到账 100 抖币 = 6.6 折
+    listCoinsPerUsdt: 66,
+    discountLabel: "6.6 折",
+    rmbPerUsdt: 6.6,
+    minCoins: 100,
+    maxCoins: 1000000,
+    // 快捷档位
+    presets: [500, 1000, 3000, 5000, 10000, 30000],
+    payWindowMinutes: 30,
+    notices: [
+      { label:"6.6折", text:"原价 1 USDT = 66 抖币，活动期 6.6 折，1 USDT 到账 100 抖币。" },
+      { label:"到账时间", text:"付款后 5~30 分钟到账，高峰期会稍慢。" },
+      { label:"号码核对", text:"抖音号填错无法退款，请先在抖音 App 里核对一遍。" },
+      { label:"付款网络", text:"只支持 USDT-TRC20，请不要用 ERC20 或其他链转账。" }
+    ]
+  };
+
+  /* ---------- 工具 ---------- */
+  const q = s => document.querySelector(s);
+  const fmt = n => Number(n).toLocaleString("en-US");
+  const dbStore = {
+    get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+    set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} }
+  };
+
+  /* ---------- 视图切换：店铺 ⇄ 抖币充值 ---------- */
+  const shopView = q("#shopView");
+  const dbView = q("#dbView");
+  function resetForm(){
+    clearInterval(timer);
+    q("#dbPayPanel").hidden = true;
+    q("#dbFormPanel").hidden = false;
+  }
+  function route(){
+    const on = location.hash.replace(/^#/, "").toLowerCase() === "doubi";
+    shopView.hidden = on;
+    dbView.hidden = !on;
+    if (on){
+      resetForm();
+      // 提示条固定定位，弹窗关闭后可能还挂在 dialog 里，进本页时挪回 body
+      const t = q("#toast"); if (t && t.parentNode !== document.body) document.body.appendChild(t);
+      window.scrollTo(0, 0);
+    }
+  }
+  function openDoubi(){ location.hash = "doubi"; }
+  function backToShop(){
+    clearInterval(timer);
+    try { history.replaceState(null, "", location.pathname + location.search); } catch(e){ location.hash = ""; }
+    route();
+  }
+  window.addEventListener("hashchange", route);
+
+  /* ---------- TronLink 唤起：与主站同一套 ---------- */
+  function tronlinkDeepLink(target){
+    const param = { url: target, action: "open", protocol: "TronLink", version: "1.0" };
+    return "tronlinkoutside://pull.activity?param=" + encodeURIComponent(JSON.stringify(param));
+  }
+  function tronlinkIntent(target){
+    const param = { url: target, action: "open", protocol: "TronLink", version: "1.0" };
+    return "intent://pull.activity?param=" + encodeURIComponent(JSON.stringify(param)) + "#Intent;scheme=tronlinkoutside;package=com.tronlinkpro.wallet;end";
+  }
+  const TRONLINK_HREF = "https://tronlink.bar";
+  const TRONLINK_DEEP = tronlinkDeepLink(TRONLINK_HREF);
+  const isMobileUA = /Android|iPhone|iPad|iPod|Mobile|HarmonyOS/i.test(navigator.userAgent || "");
+  function openTronLink(){
+    const hint = q("#dbTlHint");
+    if (hint) hint.classList.remove("on");
+    if (!isMobileUA){ location.href = TRONLINK_HREF; return; }
+    let left = false;
+    const mark = () => { left = true; };
+    document.addEventListener("visibilitychange", mark);
+    window.addEventListener("pagehide", mark);
+    window.addEventListener("blur", mark);
+    const t0 = Date.now();
+    try { location.href = TRONLINK_DEEP; } catch(e){}
+    if (/Android/i.test(navigator.userAgent || "")) {
+      setTimeout(() => {
+        if (left || document.hidden) return;
+        try { location.href = tronlinkIntent(TRONLINK_HREF); } catch(e){}
+      }, 600);
+    }
+    setTimeout(() => {
+      document.removeEventListener("visibilitychange", mark);
+      window.removeEventListener("pagehide", mark);
+      window.removeEventListener("blur", mark);
+      if (left || document.hidden || Date.now() - t0 > 5000) return;
+      const h = q("#dbTlHint");
+      if (h){ h.classList.add("on"); h.scrollIntoView({ block:"nearest", behavior:"smooth" }); }
+    }, 2400);
+  }
+  const tronlinkIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" width="28" height="28" aria-label="TronLink">
+  <rect width="800" height="800" rx="163" fill="#1828FA"/>
+  <path d="M130 166 L370 790 L457 790 L277 334 L599 588 L571 790 L653 784 L676 607 L783 582 L783 358 L635 518 L324 271 L783 333 L783 257 Z" fill="#fff"/>
+</svg>`;
+  q("#dbTlLogo").innerHTML = tronlinkIcon;
+  q("#dbTronlink").setAttribute("href", TRONLINK_DEEP);
+
+  /* ---------- 金额换算 ---------- */
+  const cur = { order:null };
+  let timer = null;
+  function readCoins(){
+    const v = Number(q("#dbCoins").value);
+    return Number.isFinite(v) ? Math.round(v) : 0;
+  }
+  function amountOf(coins){ return coins / DBCFG.coinsPerUsdt; }
+  function listAmountOf(coins){ return coins / DBCFG.listCoinsPerUsdt; }
+  function refresh(){
+    const coins = readCoins();
+    const usdt = amountOf(coins);
+    const listUsdt = listAmountOf(coins);
+    const saved = Math.max(0, listUsdt - usdt);
+    q("#dbSumCoins").textContent = coins > 0 ? fmt(coins) + " 抖币" : "— 抖币";
+    q("#dbSumUsdt").innerHTML = (coins > 0 ? usdt.toFixed(2) : "0.00") + ' <span style="font-size:14px;font-weight:400">USDT</span>';
+    q("#dbSumRate").textContent = `${DBCFG.coinsPerUsdt} 抖币 = 1.00 USDT（原价 ${DBCFG.listCoinsPerUsdt} 抖币）`;
+    q("#dbSumList").textContent = (coins > 0 ? listUsdt.toFixed(2) : "0.00") + " USDT";
+    q("#dbSumSave").textContent = coins > 0
+      ? `省 ${saved.toFixed(2)} USDT · ${DBCFG.discountLabel}`
+      : `— · ${DBCFG.discountLabel}`;
+    document.querySelectorAll("#dbPresets button").forEach(b => b.setAttribute("aria-pressed", String(Number(b.dataset.coins) === coins)));
+  }
+  function renderPresets(){
+    q("#dbPresets").innerHTML = DBCFG.presets.map(c => `<button type="button" data-coins="${c}">${fmt(c)} 抖币 · ${(c/DBCFG.coinsPerUsdt).toFixed(2)}U<s>${(c/DBCFG.listCoinsPerUsdt).toFixed(2)}U</s></button>`).join("");
+  }
+  function renderNotices(){
+    q("#dbNotes").innerHTML = DBCFG.notices.map(n => `<li><b>${n.label}：</b><span>${n.text}</span></li>`).join("");
+    q("#dbSupportLine").textContent = `Telegram客服 ${CONFIG.support.telegram}   ${CONFIG.support.wechat}`;
+    q("#dbBrand").textContent = DBCFG.brand;
+    q("#dbRatePill").textContent = `${DBCFG.discountLabel} · 1 USDT = ${DBCFG.coinsPerUsdt} 抖币`;
+    q("#dbOffBadge").textContent = DBCFG.discountLabel;
+    q("#dbOffNow").textContent = DBCFG.coinsPerUsdt;
+    q("#dbOffNote").innerHTML = `按 <b>1 USDT ≈ ${DBCFG.rmbPerUsdt} 元</b> 算：${DBCFG.rmbPerUsdt} 元本该到账 <b>${DBCFG.listCoinsPerUsdt} 抖币</b>，现在折后直接到账 <b>${DBCFG.coinsPerUsdt} 抖币</b>，多给 ${DBCFG.coinsPerUsdt - DBCFG.listCoinsPerUsdt} 抖币。`;
+  }
+
+  /* ---------- 创建订单 ---------- */
+  function createOrder(){
+    const err = q("#dbErr");
+    err.textContent = "";
+    const douid = (q("#dbDouid").value || "").replace(/\s+/g, "");
+    const coins = readCoins();
+    const contact = (q("#dbContact").value || "").trim();
+
+    if (douid.length < 2){ err.textContent = "请填写要充值的抖音号。"; q("#dbDouid").focus(); return; }
+    if (!/^[A-Za-z0-9._\-]{2,40}$/.test(douid) && !/^\d{6,15}$/.test(douid)){
+      err.textContent = "抖音号只支持字母、数字、下划线、点、横线，请检查一下。"; q("#dbDouid").focus(); return;
+    }
+    if (!Number.isFinite(coins) || coins < DBCFG.minCoins){ err.textContent = `最少充值 ${DBCFG.minCoins} 抖币。`; q("#dbCoins").focus(); return; }
+    if (coins > DBCFG.maxCoins){ err.textContent = `单笔上限 ${fmt(DBCFG.maxCoins)} 抖币，量大请分批或联系客服。`; q("#dbCoins").focus(); return; }
+    if (contact.length < 3){ err.textContent = "请填写联系方式，用于查询订单和接收充值结果。"; q("#dbContact").focus(); return; }
+
+    const amount = amountOf(coins).toFixed(2);
+    const listAmount = listAmountOf(coins).toFixed(2);
+    const saved = (listAmountOf(coins) - amountOf(coins)).toFixed(2);
+    const no = "DB" + new Date().toISOString().slice(2,10).replace(/-/g,"") + Math.random().toString(36).slice(2,7).toUpperCase();
+    cur.order = {
+      no, id:"DY-1088", title:"抖币充值", qty:coins, coins, doubId:douid,
+      net:"TRC20", amount, contact, created:Date.now(), status:"待付款", txid:""
+    };
+    // 与主站的「查询订单」共用同一个存储键，下单后能在店铺里查到
+    const orders = dbStore.get("orders", []);
+    orders.unshift(cur.order); dbStore.set("orders", orders);
+
+    q("#dbPayAmt").textContent = amount + " USDT";
+    q("#dbPayNo").textContent = no;
+    q("#dbPayDouid").textContent = douid;
+    q("#dbPayCoins").textContent = fmt(coins) + " 抖币";
+    q("#dbPayListAmt").textContent = listAmount + " USDT";
+    q("#dbPayList").innerHTML = `<s>${listAmount} USDT</s>`;
+    q("#dbPaySave").textContent = `省 ${saved} USDT · ${DBCFG.discountLabel}`;
+    q("#dbPayBadge").textContent = DBCFG.discountLabel;
+    q("#dbPaySaveNote").textContent = `原价需付 ${listAmount} USDT，本单省 ${saved} USDT（1 USDT = ${DBCFG.coinsPerUsdt} 抖币）。`;
+    q("#dbFormPanel").hidden = true;
+    q("#dbPayPanel").hidden = false;
+    window.scrollTo({ top:0, behavior:"smooth" });
+    countdown(Date.now() + DBCFG.payWindowMinutes*60000);
+  }
+  function countdown(deadline){
+    clearInterval(timer);
+    const tick = () => {
+      const left = Math.max(0, deadline - Date.now());
+      const m = String(Math.floor(left/60000)).padStart(2,"0"), s = String(Math.floor(left%60000/1000)).padStart(2,"0");
+      const el = q("#dbCd");
+      if (el){ el.textContent = left ? `${m}:${s}` : "已超时"; el.parentElement.classList.toggle("over", !left); }
+      if (!left) clearInterval(timer);
+    };
+    tick(); timer = setInterval(tick, 1000);
+  }
+
+  /* ---------- 事件 ---------- */
+  document.addEventListener("click", e => {
+    if (dbView.hidden) return;
+    const card = e.target.closest ? e.target.closest("#dbTronlink") : null;
+    if (card){ e.preventDefault(); openTronLink(); return; }
+    const b = e.target.closest ? e.target.closest("button") : null;
+    if (!b) return;
+    if (b.dataset.coins){ q("#dbCoins").value = b.dataset.coins; refresh(); }
+    else if (b.dataset.act === "doubi") openDoubi();
+    else if (b.dataset.act === "dbBack") backToShop();
+    else if (b.id === "dbCreateBtn") createOrder();
+    else if (b.id === "dbBackBtn"){
+      clearInterval(timer);
+      q("#dbPayPanel").hidden = true;
+      q("#dbFormPanel").hidden = false;
+      window.scrollTo({ top:0, behavior:"smooth" });
+    }
+  });
+  // 店铺里的「抖币充值」购买按钮（此时 dbView 是隐藏的，上面那个处理器会提前 return，所以单独挂）
+  document.addEventListener("click", e => {
+    const b = e.target.closest ? e.target.closest('[data-act="doubi"]') : null;
+    if (b && dbView.hidden) openDoubi();
+  });
+  q("#dbCoins").addEventListener("input", refresh);
+  q("#dbCoins").addEventListener("blur", () => {
+    const v = readCoins();
+    if (v > 0) q("#dbCoins").value = v;   // 去掉小数、负号之类
+    refresh();
+  });
+  q("#dbDouid").addEventListener("input", () => { q("#dbErr").textContent = ""; });
+
+  /* ---------- 初始化 ---------- */
+  renderNotices(); renderPresets(); refresh();
+  // 支持 index.html?douid=xxx 直接带出抖音号
+  const pre = new URLSearchParams(location.search).get("douid");
+  if (pre) q("#dbDouid").value = pre;
+  route();
 })();
 </script>
 </body>
